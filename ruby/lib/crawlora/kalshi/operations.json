@@ -1,0 +1,1136 @@
+{
+  "platform": "kalshi",
+  "operationCount": 21,
+  "operationIds": [
+    "kalshi-event",
+    "kalshi-event-history",
+    "kalshi-event-metadata",
+    "kalshi-events",
+    "kalshi-exchange-schedule",
+    "kalshi-exchange-status",
+    "kalshi-historical-cutoff",
+    "kalshi-historical-market",
+    "kalshi-historical-market-history",
+    "kalshi-historical-markets",
+    "kalshi-historical-trades",
+    "kalshi-market",
+    "kalshi-market-history",
+    "kalshi-market-orderbook",
+    "kalshi-markets",
+    "kalshi-markets-history",
+    "kalshi-markets-orderbooks",
+    "kalshi-multivariate-events",
+    "kalshi-series",
+    "kalshi-series-detail",
+    "kalshi-trades"
+  ],
+  "methods": {
+    "event": "kalshi-event",
+    "event_history": "kalshi-event-history",
+    "event_metadata": "kalshi-event-metadata",
+    "events": "kalshi-events",
+    "multivariate_events": "kalshi-multivariate-events",
+    "exchange_schedule": "kalshi-exchange-schedule",
+    "exchange_status": "kalshi-exchange-status",
+    "historical_cutoff": "kalshi-historical-cutoff",
+    "historical_market": "kalshi-historical-market",
+    "historical_market_history": "kalshi-historical-market-history",
+    "historical_markets": "kalshi-historical-markets",
+    "historical_trades": "kalshi-historical-trades",
+    "market": "kalshi-market",
+    "market_history": "kalshi-market-history",
+    "market_orderbook": "kalshi-market-orderbook",
+    "markets": "kalshi-markets",
+    "markets_history": "kalshi-markets-history",
+    "markets_orderbooks": "kalshi-markets-orderbooks",
+    "series": "kalshi-series",
+    "series_detail": "kalshi-series-detail",
+    "trades": "kalshi-trades"
+  },
+  "operations": {
+    "kalshi-event": {
+      "id": "kalshi-event",
+      "method": "GET",
+      "path": "/kalshi/event/{event_ticker}",
+      "pathParams": [
+        "event_ticker"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Kalshi event ticker",
+          "in": "path",
+          "name": "event_ticker",
+          "required": true,
+          "type": "string",
+          "x-example": "KXELONMARS-99"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-event-history": {
+      "id": "kalshi-event-history",
+      "method": "GET",
+      "path": "/kalshi/event/{event_ticker}/history",
+      "pathParams": [
+        "event_ticker"
+      ],
+      "queryParams": [
+        {
+          "name": "series_ticker",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "start_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "end_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "period_interval",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "include_latest_before_start",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Kalshi event ticker",
+          "in": "path",
+          "name": "event_ticker",
+          "required": true,
+          "type": "string",
+          "x-example": "KXELONMARS-99"
+        },
+        {
+          "description": "Kalshi series ticker. Defaults to the event ticker prefix before the last dash.",
+          "in": "query",
+          "name": "series_ticker",
+          "type": "string"
+        },
+        {
+          "description": "Unix start timestamp in seconds. Defaults to 7 days ago.",
+          "in": "query",
+          "name": "start_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Unix end timestamp in seconds. Defaults to now.",
+          "in": "query",
+          "name": "end_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Candlestick interval in minutes. Default: 1440.",
+          "in": "query",
+          "name": "period_interval",
+          "type": "integer"
+        },
+        {
+          "description": "Include the latest candle before start_ts when supported upstream.",
+          "in": "query",
+          "name": "include_latest_before_start",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-event-metadata": {
+      "id": "kalshi-event-metadata",
+      "method": "GET",
+      "path": "/kalshi/event/{event_ticker}/metadata",
+      "pathParams": [
+        "event_ticker"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Kalshi event ticker",
+          "in": "path",
+          "name": "event_ticker",
+          "required": true,
+          "type": "string",
+          "x-example": "KXELONMARS-99"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-events": {
+      "id": "kalshi-events",
+      "method": "GET",
+      "path": "/kalshi/events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "series_ticker",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "open",
+            "closed",
+            "settled"
+          ]
+        },
+        {
+          "name": "with_nested_markets",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "with_milestones",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "min_close_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "min_updated_ts",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rows to return, default 25, max 200",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor from a previous Kalshi response",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "description": "Kalshi series ticker filter",
+          "in": "query",
+          "name": "series_ticker",
+          "type": "string"
+        },
+        {
+          "description": "Kalshi category filter",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Event status filter",
+          "enum": [
+            "open",
+            "closed",
+            "settled"
+          ],
+          "in": "query",
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "description": "Include nested market rows when supported upstream",
+          "in": "query",
+          "name": "with_nested_markets",
+          "type": "boolean"
+        },
+        {
+          "description": "Include event milestones when supported upstream",
+          "in": "query",
+          "name": "with_milestones",
+          "type": "boolean"
+        },
+        {
+          "description": "Minimum event close Unix timestamp in seconds",
+          "in": "query",
+          "name": "min_close_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Minimum event update Unix timestamp in seconds",
+          "in": "query",
+          "name": "min_updated_ts",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-multivariate-events": {
+      "id": "kalshi-multivariate-events",
+      "method": "GET",
+      "path": "/kalshi/events/multivariate",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rows to return, default 25, max 200",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor from a previous Kalshi response",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-exchange-schedule": {
+      "id": "kalshi-exchange-schedule",
+      "method": "GET",
+      "path": "/kalshi/exchange/schedule",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-exchange-status": {
+      "id": "kalshi-exchange-status",
+      "method": "GET",
+      "path": "/kalshi/exchange/status",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-historical-cutoff": {
+      "id": "kalshi-historical-cutoff",
+      "method": "GET",
+      "path": "/kalshi/historical/cutoff",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-historical-market": {
+      "id": "kalshi-historical-market",
+      "method": "GET",
+      "path": "/kalshi/historical/market/{ticker}",
+      "pathParams": [
+        "ticker"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Kalshi historical market ticker",
+          "in": "path",
+          "name": "ticker",
+          "required": true,
+          "type": "string",
+          "x-example": "KXMVECROSSCATEGORY-S2026144E784A147-ED367B84557"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-historical-market-history": {
+      "id": "kalshi-historical-market-history",
+      "method": "GET",
+      "path": "/kalshi/historical/market/{ticker}/history",
+      "pathParams": [
+        "ticker"
+      ],
+      "queryParams": [
+        {
+          "name": "start_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "end_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "period_interval",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Kalshi historical market ticker",
+          "in": "path",
+          "name": "ticker",
+          "required": true,
+          "type": "string",
+          "x-example": "KXMVECROSSCATEGORY-S2026144E784A147-ED367B84557"
+        },
+        {
+          "description": "Unix start timestamp in seconds. Defaults to 7 days ago.",
+          "in": "query",
+          "name": "start_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Unix end timestamp in seconds. Defaults to now.",
+          "in": "query",
+          "name": "end_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Candlestick interval in minutes. Default: 1440.",
+          "in": "query",
+          "name": "period_interval",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-historical-markets": {
+      "id": "kalshi-historical-markets",
+      "method": "GET",
+      "path": "/kalshi/historical/markets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "tickers",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "event_ticker",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "series_ticker",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "mve_filter",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "exclude"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rows to return, default 25, max 1000",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor from a previous Kalshi response",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated Kalshi market tickers. Mutually exclusive with event_ticker and series_ticker.",
+          "in": "query",
+          "name": "tickers",
+          "type": "string"
+        },
+        {
+          "description": "Kalshi event ticker filter. Mutually exclusive with tickers and series_ticker.",
+          "in": "query",
+          "name": "event_ticker",
+          "type": "string"
+        },
+        {
+          "description": "Kalshi series ticker filter. Mutually exclusive with tickers and event_ticker.",
+          "in": "query",
+          "name": "series_ticker",
+          "type": "string"
+        },
+        {
+          "description": "Multivariate event filter",
+          "enum": [
+            "exclude"
+          ],
+          "in": "query",
+          "name": "mve_filter",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-historical-trades": {
+      "id": "kalshi-historical-trades",
+      "method": "GET",
+      "path": "/kalshi/historical/trades",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ticker",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_ts",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rows to return, default 25, max 200",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor from a previous Kalshi response",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "description": "Kalshi market ticker filter",
+          "in": "query",
+          "name": "ticker",
+          "type": "string"
+        },
+        {
+          "description": "Minimum created Unix timestamp in seconds",
+          "in": "query",
+          "name": "min_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Maximum created Unix timestamp in seconds",
+          "in": "query",
+          "name": "max_ts",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-market": {
+      "id": "kalshi-market",
+      "method": "GET",
+      "path": "/kalshi/market/{ticker}",
+      "pathParams": [
+        "ticker"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Kalshi market ticker",
+          "in": "path",
+          "name": "ticker",
+          "required": true,
+          "type": "string",
+          "x-example": "KXELONMARS-99"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-market-history": {
+      "id": "kalshi-market-history",
+      "method": "GET",
+      "path": "/kalshi/market/{ticker}/history",
+      "pathParams": [
+        "ticker"
+      ],
+      "queryParams": [
+        {
+          "name": "series_ticker",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "start_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "end_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "period_interval",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "include_latest_before_start",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Kalshi market ticker",
+          "in": "path",
+          "name": "ticker",
+          "required": true,
+          "type": "string",
+          "x-example": "KXELONMARS-99"
+        },
+        {
+          "description": "Kalshi series ticker. Defaults to the market ticker prefix before the last dash.",
+          "in": "query",
+          "name": "series_ticker",
+          "type": "string"
+        },
+        {
+          "description": "Unix start timestamp in seconds. Defaults to 7 days ago.",
+          "in": "query",
+          "name": "start_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Unix end timestamp in seconds. Defaults to now.",
+          "in": "query",
+          "name": "end_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Candlestick interval in minutes. Default: 1440.",
+          "in": "query",
+          "name": "period_interval",
+          "type": "integer"
+        },
+        {
+          "description": "Include the latest candle before start_ts when supported upstream.",
+          "in": "query",
+          "name": "include_latest_before_start",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-market-orderbook": {
+      "id": "kalshi-market-orderbook",
+      "method": "GET",
+      "path": "/kalshi/market/{ticker}/orderbook",
+      "pathParams": [
+        "ticker"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Kalshi market ticker",
+          "in": "path",
+          "name": "ticker",
+          "required": true,
+          "type": "string",
+          "x-example": "KXELONMARS-99"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-markets": {
+      "id": "kalshi-markets",
+      "method": "GET",
+      "path": "/kalshi/markets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "event_ticker",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "series_ticker",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "unopened",
+            "open",
+            "closed",
+            "settled"
+          ]
+        },
+        {
+          "name": "ticker",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rows to return, default 25, max 200",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor from a previous Kalshi response",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "description": "Kalshi event ticker filter",
+          "in": "query",
+          "name": "event_ticker",
+          "type": "string"
+        },
+        {
+          "description": "Kalshi series ticker filter",
+          "in": "query",
+          "name": "series_ticker",
+          "type": "string"
+        },
+        {
+          "description": "Market status filter",
+          "enum": [
+            "unopened",
+            "open",
+            "closed",
+            "settled"
+          ],
+          "in": "query",
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "description": "Kalshi market ticker filter",
+          "in": "query",
+          "name": "ticker",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-markets-history": {
+      "id": "kalshi-markets-history",
+      "method": "GET",
+      "path": "/kalshi/markets/history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "market_tickers",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "start_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "end_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "period_interval",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "include_latest_before_start",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated Kalshi market tickers. Repeated query values are also accepted.",
+          "in": "query",
+          "name": "market_tickers",
+          "required": true,
+          "type": "string",
+          "x-example": "KXELONMARS-99,KXNEWPOPE-70"
+        },
+        {
+          "description": "Unix start timestamp in seconds. Defaults to 7 days ago.",
+          "in": "query",
+          "name": "start_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Unix end timestamp in seconds. Defaults to now.",
+          "in": "query",
+          "name": "end_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Candlestick interval in minutes. Default: 1440.",
+          "in": "query",
+          "name": "period_interval",
+          "type": "integer"
+        },
+        {
+          "description": "Include the latest candle before start_ts when supported upstream.",
+          "in": "query",
+          "name": "include_latest_before_start",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-markets-orderbooks": {
+      "id": "kalshi-markets-orderbooks",
+      "method": "GET",
+      "path": "/kalshi/markets/orderbooks",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tickers",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated Kalshi market tickers. Repeated query values are also accepted.",
+          "in": "query",
+          "name": "tickers",
+          "required": true,
+          "type": "string",
+          "x-example": "KXELONMARS-99,KXNEWPOPE-70"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-series": {
+      "id": "kalshi-series",
+      "method": "GET",
+      "path": "/kalshi/series",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rows to return, default 25, max 200",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor from a previous Kalshi response",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-series-detail": {
+      "id": "kalshi-series-detail",
+      "method": "GET",
+      "path": "/kalshi/series/{series_ticker}",
+      "pathParams": [
+        "series_ticker"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Kalshi series ticker",
+          "in": "path",
+          "name": "series_ticker",
+          "required": true,
+          "type": "string",
+          "x-example": "KXELONMARS"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "kalshi-trades": {
+      "id": "kalshi-trades",
+      "method": "GET",
+      "path": "/kalshi/trades",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ticker",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_ts",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_ts",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Rows to return, default 25, max 200",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Pagination cursor from a previous Kalshi response",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "description": "Kalshi market ticker filter",
+          "in": "query",
+          "name": "ticker",
+          "type": "string"
+        },
+        {
+          "description": "Minimum created Unix timestamp in seconds",
+          "in": "query",
+          "name": "min_ts",
+          "type": "integer"
+        },
+        {
+          "description": "Maximum created Unix timestamp in seconds",
+          "in": "query",
+          "name": "max_ts",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

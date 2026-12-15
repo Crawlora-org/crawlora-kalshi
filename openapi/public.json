@@ -1,0 +1,3374 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.BatchMarketHistoryResponse": {
+      "properties": {
+        "end_ts": {
+          "description": "End of the requested range, in Unix seconds.",
+          "example": 1780804800,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "include_latest_before_start": {
+          "description": "Whether the latest candle before `start_ts` was requested.",
+          "example": false,
+          "type": "boolean"
+        },
+        "markets": {
+          "description": "Candlestick history for each requested market.",
+          "items": {
+            "$ref": "#/definitions/kalshi.MarketHistoryResponse"
+          },
+          "type": "array"
+        },
+        "period_interval": {
+          "description": "Length of each candlestick period, in minutes.",
+          "example": 1440,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/markets/candlesticks",
+          "type": "string"
+        },
+        "start_ts": {
+          "description": "Start of the requested range, in Unix seconds.",
+          "example": 1780286400,
+          "type": "integer"
+        },
+        "tickers": {
+          "description": "Tickers of the Kalshi markets that were requested.",
+          "example": [
+            "KXELONMARS-99"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.BatchOrderBookResponse": {
+      "properties": {
+        "books": {
+          "description": "Order book for each requested market.",
+          "items": {
+            "$ref": "#/definitions/kalshi.OrderBookResponse"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/markets/orderbooks",
+          "type": "string"
+        },
+        "tickers": {
+          "description": "Tickers of the Kalshi markets that were requested.",
+          "example": [
+            "KXELONMARS-99"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.CandleOHLC": {
+      "properties": {
+        "close": {
+          "description": "Value at the end of the period, in US dollars per contract.",
+          "example": 0.08,
+          "type": "number"
+        },
+        "high": {
+          "description": "Highest value during the period, in US dollars per contract.",
+          "example": 0.11,
+          "type": "number"
+        },
+        "low": {
+          "description": "Lowest value during the period, in US dollars per contract.",
+          "example": 0.08,
+          "type": "number"
+        },
+        "mean": {
+          "description": "Average value over the period, in US dollars per contract.",
+          "example": 0.1014,
+          "type": "number"
+        },
+        "open": {
+          "description": "Value at the start of the period, in US dollars per contract.",
+          "example": 0.11,
+          "type": "number"
+        },
+        "previous": {
+          "description": "Last value from before the period, in US dollars per contract.",
+          "example": 0.08,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.Competition": {
+      "properties": {
+        "id": {
+          "description": "Kalshi identifier of the competition.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the competition.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.EventHistoryResponse": {
+      "properties": {
+        "adjusted_end_ts": {
+          "description": "End of the range after Kalshi adjusted it, in Unix seconds.",
+          "example": 1780804800,
+          "type": "integer"
+        },
+        "end_ts": {
+          "description": "End of the requested range, in Unix seconds.",
+          "example": 1780804800,
+          "type": "integer"
+        },
+        "event_ticker": {
+          "description": "Ticker of the Kalshi event the history is for.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "include_latest_before_start": {
+          "description": "Whether the latest candle before `start_ts` was requested.",
+          "example": false,
+          "type": "boolean"
+        },
+        "market_tickers": {
+          "description": "Tickers of the markets in the event that have history.",
+          "example": [
+            "KXELONMARS-99"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "markets": {
+          "description": "Candlestick history for each market in the event.",
+          "items": {
+            "$ref": "#/definitions/kalshi.MarketHistoryResponse"
+          },
+          "type": "array"
+        },
+        "period_interval": {
+          "description": "Length of each candlestick period, in minutes.",
+          "example": 1440,
+          "type": "integer"
+        },
+        "series_ticker": {
+          "description": "Ticker of the series the event belongs to.",
+          "example": "KXELONMARS",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/series/KXELONMARS/events/KXELONMARS-99/candlesticks",
+          "type": "string"
+        },
+        "start_ts": {
+          "description": "Start of the requested range, in Unix seconds.",
+          "example": 1780286400,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.EventMetadataResponse": {
+      "properties": {
+        "competition": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/kalshi.Competition"
+            }
+          ],
+          "description": "Competition the event is part of. Omitted when the event has none."
+        },
+        "competition_scope": {
+          "description": "Scope of the competition the event is part of, as Kalshi labels it.",
+          "type": "string"
+        },
+        "event_ticker": {
+          "description": "Ticker of the Kalshi event the metadata belongs to.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "featured_image_url": {
+          "description": "URL of the event's featured image.",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the event's image.",
+          "example": "https://kalshi-public-docs.s3.amazonaws.com/series-images-webp/KXELONMARS.webp",
+          "type": "string"
+        },
+        "market_details": {
+          "description": "Display details for each market in the event.",
+          "items": {
+            "$ref": "#/definitions/kalshi.MarketDetail"
+          },
+          "type": "array"
+        },
+        "settlement_sources": {
+          "description": "Sources Kalshi uses to settle the event's markets.",
+          "items": {
+            "$ref": "#/definitions/kalshi.SettlementSource"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/events/KXELONMARS-99/metadata",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.EventResponse": {
+      "properties": {
+        "event": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/kalshi.EventRow"
+            }
+          ],
+          "description": "The Kalshi event that was requested."
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "markets": {
+          "description": "Markets that belong to the event.",
+          "items": {
+            "$ref": "#/definitions/kalshi.MarketRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/events/KXELONMARS-99",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.EventRow": {
+      "properties": {
+        "available_on_brokers": {
+          "description": "Whether the event's markets can be traded through Kalshi's broker partners.",
+          "example": false,
+          "type": "boolean"
+        },
+        "category": {
+          "description": "Kalshi category of the event, such as `World`.",
+          "example": "World",
+          "type": "string"
+        },
+        "collateral_return_type": {
+          "description": "Collateral return type Kalshi assigns to the event, such as `MECNET`.",
+          "example": "MECNET",
+          "type": "string"
+        },
+        "event_ticker": {
+          "description": "Kalshi ticker that identifies the event.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        },
+        "last_updated": {
+          "description": "Time the event was last updated, in UTC (RFC 3339).",
+          "example": "2026-05-10T00:33:53Z",
+          "type": "string"
+        },
+        "markets": {
+          "description": "Markets that belong to the event. Omitted when the response does not include them.",
+          "items": {
+            "$ref": "#/definitions/kalshi.MarketRow"
+          },
+          "type": "array"
+        },
+        "mutually_exclusive": {
+          "description": "Whether at most one market in the event can resolve to Yes.",
+          "example": false,
+          "type": "boolean"
+        },
+        "series_ticker": {
+          "description": "Ticker of the series the event belongs to.",
+          "example": "KXELONMARS",
+          "type": "string"
+        },
+        "strike_period": {
+          "description": "Strike period of the event, as Kalshi labels it.",
+          "type": "string"
+        },
+        "sub_title": {
+          "description": "Short qualifier shown under the event title, such as a date or deadline.",
+          "example": "Before 2099",
+          "type": "string"
+        },
+        "title": {
+          "description": "Event title as shown on Kalshi.",
+          "example": "Will Elon Musk visit Mars in his lifetime?",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.EventsResponse": {
+      "properties": {
+        "cursor": {
+          "description": "Cursor to pass in the next request to get the following page. Omitted when Kalshi returns none.",
+          "type": "string"
+        },
+        "events": {
+          "description": "Kalshi events on this page.",
+          "items": {
+            "$ref": "#/definitions/kalshi.EventRow"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Number of events requested per page.",
+          "example": 25,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/events?limit=25",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.ExchangeHoursBlock": {
+      "properties": {
+        "close_time": {
+          "example": "00:00",
+          "type": "string"
+        },
+        "open_time": {
+          "example": "00:00",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.ExchangeMaintenanceWindow": {
+      "properties": {
+        "end_time": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "start_time": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.ExchangeScheduleResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "maintenance_windows": {
+          "items": {
+            "$ref": "#/definitions/kalshi.ExchangeMaintenanceWindow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "example": "https://external-api.kalshi.com/trade-api/v2/exchange/schedule",
+          "type": "string"
+        },
+        "standard_hours": {
+          "items": {
+            "$ref": "#/definitions/kalshi.ExchangeStandardHours"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.ExchangeStandardHours": {
+      "properties": {
+        "end_time": {
+          "example": "2200-12-01T00:00:00Z",
+          "type": "string"
+        },
+        "friday": {
+          "items": {
+            "$ref": "#/definitions/kalshi.ExchangeHoursBlock"
+          },
+          "type": "array"
+        },
+        "monday": {
+          "items": {
+            "$ref": "#/definitions/kalshi.ExchangeHoursBlock"
+          },
+          "type": "array"
+        },
+        "saturday": {
+          "items": {
+            "$ref": "#/definitions/kalshi.ExchangeHoursBlock"
+          },
+          "type": "array"
+        },
+        "start_time": {
+          "example": "2024-12-01T00:00:00Z",
+          "type": "string"
+        },
+        "sunday": {
+          "items": {
+            "$ref": "#/definitions/kalshi.ExchangeHoursBlock"
+          },
+          "type": "array"
+        },
+        "thursday": {
+          "items": {
+            "$ref": "#/definitions/kalshi.ExchangeHoursBlock"
+          },
+          "type": "array"
+        },
+        "tuesday": {
+          "items": {
+            "$ref": "#/definitions/kalshi.ExchangeHoursBlock"
+          },
+          "type": "array"
+        },
+        "wednesday": {
+          "items": {
+            "$ref": "#/definitions/kalshi.ExchangeHoursBlock"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.ExchangeStatusResponse": {
+      "properties": {
+        "exchange_active": {
+          "example": true,
+          "type": "boolean"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "source_url": {
+          "example": "https://external-api.kalshi.com/trade-api/v2/exchange/status",
+          "type": "string"
+        },
+        "trading_active": {
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.HistoricalCutoffResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "market_settled_at": {
+          "description": "Cutoff time for settled markets, in UTC (RFC 3339). Markets settled before it are served by the historical endpoints.",
+          "example": "2026-04-08T00:00:00Z",
+          "type": "string"
+        },
+        "orders_updated_at": {
+          "description": "Cutoff time for order updates, in UTC (RFC 3339).",
+          "example": "2026-04-08T00:00:00Z",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/historical/cutoff",
+          "type": "string"
+        },
+        "trades_created_at": {
+          "description": "Cutoff time for trades, in UTC (RFC 3339). Trades created before it are served by the historical trades endpoint.",
+          "example": "2026-04-08T00:00:00Z",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.HistoricalMarketResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "market": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/kalshi.MarketRow"
+            }
+          ],
+          "description": "The historical Kalshi market that was requested."
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXMVECROSSCATEGORY-S2026144E784A147-ED367B84557",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.HistoricalMarketsResponse": {
+      "properties": {
+        "cursor": {
+          "description": "Cursor to pass in the next request to get the following page. Omitted when Kalshi returns none.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Number of markets requested per page.",
+          "example": 25,
+          "type": "integer"
+        },
+        "markets": {
+          "description": "Historical Kalshi markets on this page.",
+          "items": {
+            "$ref": "#/definitions/kalshi.MarketRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/historical/markets?limit=25",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.HistoricalTradesResponse": {
+      "properties": {
+        "cursor": {
+          "description": "Cursor to pass in the next request to get the following page. Omitted when Kalshi returns none.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Number of trades requested per page.",
+          "example": 25,
+          "type": "integer"
+        },
+        "max_ts": {
+          "description": "Latest trade creation time that was requested, in Unix seconds.",
+          "example": 1775689200,
+          "type": "integer"
+        },
+        "min_ts": {
+          "description": "Earliest trade creation time that was requested, in Unix seconds.",
+          "example": 1775602800,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/historical/trades?limit=25",
+          "type": "string"
+        },
+        "ticker": {
+          "description": "Market ticker the trades were filtered by. Omitted when no ticker filter was used.",
+          "example": "KXMVECROSSCATEGORY-S2026144E784A147-ED367B84557",
+          "type": "string"
+        },
+        "trades": {
+          "description": "Historical trades on this page.",
+          "items": {
+            "$ref": "#/definitions/kalshi.TradeRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.MarketCandlestick": {
+      "properties": {
+        "end_period_at": {
+          "description": "End of the candlestick period, in UTC (RFC 3339).",
+          "example": "2026-06-01T00:00:00Z",
+          "type": "string"
+        },
+        "end_period_ts": {
+          "description": "End of the candlestick period, in Unix seconds.",
+          "example": 1780286400,
+          "type": "integer"
+        },
+        "open_interest": {
+          "description": "Number of contracts open at the end of the period.",
+          "example": 32980.77,
+          "type": "number"
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/kalshi.CandleOHLC"
+            }
+          ],
+          "description": "Open, high, low, close, mean and previous trade price for the period, in US dollars per contract."
+        },
+        "volume": {
+          "description": "Number of contracts traded during the period.",
+          "example": 7,
+          "type": "number"
+        },
+        "yes_ask": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/kalshi.CandleOHLC"
+            }
+          ],
+          "description": "Open, high, low, close, mean and previous Yes ask price for the period, in US dollars per contract."
+        },
+        "yes_bid": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/kalshi.CandleOHLC"
+            }
+          ],
+          "description": "Open, high, low, close, mean and previous Yes bid price for the period, in US dollars per contract."
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.MarketDetail": {
+      "properties": {
+        "color_code": {
+          "description": "Display colour of the market on Kalshi, as a hex code.",
+          "example": "#AA00FF",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the market's image.",
+          "type": "string"
+        },
+        "market_ticker": {
+          "description": "Ticker of the market the details belong to.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.MarketHistoryResponse": {
+      "properties": {
+        "candlesticks": {
+          "description": "Price candlesticks for the market, one per period.",
+          "items": {
+            "$ref": "#/definitions/kalshi.MarketCandlestick"
+          },
+          "type": "array"
+        },
+        "end_ts": {
+          "description": "End of the requested range, in Unix seconds.",
+          "example": 1780804800,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "include_latest_before_start": {
+          "description": "Whether the latest candle before `start_ts` was requested.",
+          "example": false,
+          "type": "boolean"
+        },
+        "period_interval": {
+          "description": "Length of each candlestick period, in minutes.",
+          "example": 1440,
+          "type": "integer"
+        },
+        "series_ticker": {
+          "description": "Ticker of the series the market belongs to.",
+          "example": "KXELONMARS",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/series/KXELONMARS/markets/KXELONMARS-99/candlesticks",
+          "type": "string"
+        },
+        "start_ts": {
+          "description": "Start of the requested range, in Unix seconds.",
+          "example": 1780286400,
+          "type": "integer"
+        },
+        "ticker": {
+          "description": "Ticker of the Kalshi market the history is for.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.MarketResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "market": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/kalshi.MarketRow"
+            }
+          ],
+          "description": "The Kalshi market that was requested."
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/markets/KXELONMARS-99",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.MarketRow": {
+      "properties": {
+        "close_time": {
+          "description": "Time trading closes, in UTC (RFC 3339).",
+          "example": "2099-08-01T04:59:00Z",
+          "type": "string"
+        },
+        "event_ticker": {
+          "description": "Ticker of the event the market belongs to.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        },
+        "expiration_time": {
+          "description": "Time the market expires, in UTC (RFC 3339).",
+          "example": "2099-08-08T15:00:00Z",
+          "type": "string"
+        },
+        "last_price": {
+          "description": "Price of the most recent trade, in US dollars per contract.",
+          "example": 0.08,
+          "type": "number"
+        },
+        "liquidity": {
+          "description": "Market liquidity, in US dollars.",
+          "example": 0,
+          "type": "number"
+        },
+        "market_type": {
+          "description": "Market type, such as `binary`.",
+          "example": "binary",
+          "type": "string"
+        },
+        "no_ask": {
+          "description": "Lowest price asked for a No contract, in US dollars.",
+          "example": 0.92,
+          "type": "number"
+        },
+        "no_bid": {
+          "description": "Highest price offered for a No contract, in US dollars.",
+          "example": 0.9,
+          "type": "number"
+        },
+        "open_interest": {
+          "description": "Number of contracts currently open in the market.",
+          "example": 32773.57,
+          "type": "number"
+        },
+        "open_time": {
+          "description": "Time trading opened, in UTC (RFC 3339).",
+          "example": "2025-08-28T20:45:00Z",
+          "type": "string"
+        },
+        "previous_price": {
+          "description": "Earlier reference price of the market, in US dollars per contract.",
+          "example": 0.1,
+          "type": "number"
+        },
+        "response_price_unit": {
+          "description": "Price unit label Kalshi attaches to the market, such as `usd_cent`.",
+          "example": "usd_cent",
+          "type": "string"
+        },
+        "result": {
+          "description": "Outcome the market settled on. Empty or omitted until it settles.",
+          "type": "string"
+        },
+        "rules_primary": {
+          "description": "Primary rules text that governs how the market settles.",
+          "type": "string"
+        },
+        "status": {
+          "description": "Market status as Kalshi reports it, such as `active`.",
+          "example": "active",
+          "type": "string"
+        },
+        "sub_title": {
+          "description": "Short label of the outcome the market covers, shown under the title.",
+          "example": "Mars",
+          "type": "string"
+        },
+        "ticker": {
+          "description": "Kalshi ticker that identifies the market.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        },
+        "title": {
+          "description": "Market title as shown on Kalshi.",
+          "example": "Will Elon Musk visit Mars before Aug 1, 2099?",
+          "type": "string"
+        },
+        "volume": {
+          "description": "Total number of contracts traded in the market.",
+          "example": 94840.88,
+          "type": "number"
+        },
+        "volume_24h": {
+          "description": "Number of contracts traded in the last 24 hours.",
+          "example": 16,
+          "type": "number"
+        },
+        "yes_ask": {
+          "description": "Lowest price asked for a Yes contract, in US dollars.",
+          "example": 0.1,
+          "type": "number"
+        },
+        "yes_bid": {
+          "description": "Highest price offered for a Yes contract, in US dollars.",
+          "example": 0.08,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.MarketsResponse": {
+      "properties": {
+        "cursor": {
+          "description": "Cursor to pass in the next request to get the following page. Omitted when Kalshi returns none.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Number of markets requested per page.",
+          "example": 25,
+          "type": "integer"
+        },
+        "markets": {
+          "description": "Kalshi markets on this page.",
+          "items": {
+            "$ref": "#/definitions/kalshi.MarketRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/markets?limit=25",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.MultivariateEventsResponse": {
+      "properties": {
+        "cursor": {
+          "description": "Cursor to pass in the next request to get the following page. Omitted when Kalshi returns none.",
+          "type": "string"
+        },
+        "events": {
+          "description": "Kalshi multivariate events on this page.",
+          "items": {
+            "$ref": "#/definitions/kalshi.EventRow"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Number of events requested per page.",
+          "example": 25,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/events/multivariate?limit=25",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.OrderBookLevel": {
+      "properties": {
+        "price": {
+          "description": "Price of the level, in US dollars per contract.",
+          "example": 0.08,
+          "type": "number"
+        },
+        "size": {
+          "description": "Number of contracts resting at this price.",
+          "example": 185.72,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.OrderBookResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "no": {
+          "description": "Price levels on the No side of the book, highest price first.",
+          "items": {
+            "$ref": "#/definitions/kalshi.OrderBookLevel"
+          },
+          "type": "array"
+        },
+        "raw_unit_hint": {
+          "description": "Unit of the level prices, always `dollars`.",
+          "example": "dollars",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/markets/KXELONMARS-99/orderbook",
+          "type": "string"
+        },
+        "ticker": {
+          "description": "Ticker of the Kalshi market the order book is for.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        },
+        "yes": {
+          "description": "Price levels on the Yes side of the book, highest price first.",
+          "items": {
+            "$ref": "#/definitions/kalshi.OrderBookLevel"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.SeriesDetailResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "series": {
+          "$ref": "#/definitions/kalshi.SeriesRow"
+        },
+        "source_url": {
+          "example": "https://external-api.kalshi.com/trade-api/v2/series/KXELONMARS",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.SeriesResponse": {
+      "properties": {
+        "cursor": {
+          "description": "Cursor returned by Kalshi with the series list. Omitted when Kalshi returns none.",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "Time the series list was last fetched from Kalshi, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Number of series requested.",
+          "example": 25,
+          "type": "integer"
+        },
+        "series": {
+          "description": "Kalshi series in the response.",
+          "items": {
+            "$ref": "#/definitions/kalshi.SeriesRow"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/series?limit=25",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.SeriesRow": {
+      "properties": {
+        "category": {
+          "description": "Kalshi category of the series, such as `Politics`.",
+          "example": "Politics",
+          "type": "string"
+        },
+        "contract_terms_url": {
+          "description": "Link to the series' contract terms document.",
+          "type": "string"
+        },
+        "contract_url": {
+          "description": "Link to the series' contract document.",
+          "type": "string"
+        },
+        "fee_multiplier": {
+          "description": "Multiplier applied to the series' fee calculation.",
+          "example": 1,
+          "type": "number"
+        },
+        "fee_type": {
+          "description": "Fee model Kalshi applies to the series, such as `quadratic`.",
+          "example": "quadratic",
+          "type": "string"
+        },
+        "frequency": {
+          "description": "How often the series produces events, such as `custom`.",
+          "example": "custom",
+          "type": "string"
+        },
+        "last_updated": {
+          "description": "Time the series was last updated, in UTC (RFC 3339).",
+          "example": "2026-06-01T15:24:00Z",
+          "type": "string"
+        },
+        "series_ticker": {
+          "description": "Kalshi ticker that identifies the series.",
+          "example": "KXELONMARS",
+          "type": "string"
+        },
+        "settlement_sources": {
+          "description": "Sources Kalshi uses to settle the series' markets.",
+          "items": {
+            "$ref": "#/definitions/kalshi.SettlementSource"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Series title as shown on Kalshi.",
+          "example": "Will Elon Musk visit Mars in his lifetime?",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.SettlementSource": {
+      "properties": {
+        "name": {
+          "description": "Name of the source used to settle markets, such as `The Guardian`.",
+          "example": "The Guardian",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to the settlement source's website.",
+          "example": "https://www.theguardian.com",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.TradeRow": {
+      "properties": {
+        "count": {
+          "description": "Number of contracts traded.",
+          "example": 2,
+          "type": "number"
+        },
+        "created_time": {
+          "description": "Time the trade was created, in UTC (RFC 3339).",
+          "example": "2026-06-07T07:23:05Z",
+          "type": "string"
+        },
+        "created_ts": {
+          "description": "Time the trade was created, in Unix seconds.",
+          "example": 1780816985,
+          "type": "integer"
+        },
+        "is_block_trade": {
+          "description": "Whether the trade was a block trade.",
+          "example": false,
+          "type": "boolean"
+        },
+        "no_price": {
+          "description": "Trade price of the No contract, in US dollars.",
+          "example": 0.91,
+          "type": "number"
+        },
+        "taker_book_side": {
+          "description": "Order book side of the taker's order, such as `bid` or `ask`.",
+          "example": "ask",
+          "type": "string"
+        },
+        "taker_outcome_side": {
+          "description": "Outcome side of the taker's order, such as `yes` or `no`.",
+          "example": "no",
+          "type": "string"
+        },
+        "taker_side": {
+          "description": "Side the taker traded, `yes` or `no`.",
+          "example": "no",
+          "type": "string"
+        },
+        "ticker": {
+          "description": "Ticker of the market the trade happened in.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        },
+        "trade_id": {
+          "description": "Kalshi identifier of the trade.",
+          "example": "9126fe1f-7233-7c75-2c37-06ce7841bbe3",
+          "type": "string"
+        },
+        "yes_price": {
+          "description": "Trade price of the Yes contract, in US dollars.",
+          "example": 0.09,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.TradesResponse": {
+      "properties": {
+        "cursor": {
+          "description": "Cursor to pass in the next request to get the following page. Omitted when Kalshi returns none.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the upstream response the typed result does not model,\nmirroring the upstream object. Arrays are aligned by index with the upstream arrays and\nhold `null` where an element has nothing extra; keys the typed fields carry are not repeated.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "Time the data was fetched, in UTC (RFC 3339).",
+          "example": "2026-06-07T14:00:00Z",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Number of trades requested per page.",
+          "example": 25,
+          "type": "integer"
+        },
+        "max_ts": {
+          "description": "Latest trade creation time that was requested, in Unix seconds.",
+          "example": 1780873200,
+          "type": "integer"
+        },
+        "min_ts": {
+          "description": "Earliest trade creation time that was requested, in Unix seconds.",
+          "example": 1780786800,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "example": "https://external-api.kalshi.com/trade-api/v2/markets/trades?limit=25",
+          "type": "string"
+        },
+        "ticker": {
+          "description": "Market ticker the trades were filtered by. Omitted when no ticker filter was used.",
+          "example": "KXELONMARS-99",
+          "type": "string"
+        },
+        "trades": {
+          "description": "Recent trades on this page.",
+          "items": {
+            "$ref": "#/definitions/kalshi.TradeRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.batchMarketHistoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.BatchMarketHistoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.batchOrderBookResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.BatchOrderBookResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.eventHistoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.EventHistoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.eventMetadataResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.EventMetadataResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.eventResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.EventResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.eventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.EventsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.exchangeScheduleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.ExchangeScheduleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.exchangeStatusResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.ExchangeStatusResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.historicalCutoffResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.HistoricalCutoffResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.historicalMarketResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.HistoricalMarketResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.historicalMarketsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.HistoricalMarketsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.historicalTradesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.HistoricalTradesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.marketHistoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.MarketHistoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.marketResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.MarketResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.marketsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.MarketsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.multivariateEventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.MultivariateEventsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.orderBookResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.OrderBookResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.seriesDetailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.SeriesDetailResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.seriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.SeriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "kalshi.tradesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/kalshi.TradesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/kalshi/event/{event_ticker}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Kalshi event by `event_ticker` (such as `KXELONMARS-99`) together with its markets. The event has its series ticker, title, subtitle, category, strike period and mutually-exclusive flag; each market has prices, bid and ask, volume, open interest, status and rules. An unknown ticker returns a not-found error.",
+        "operationId": "kalshi-event",
+        "parameters": [
+          {
+            "description": "Kalshi event ticker",
+            "in": "path",
+            "name": "event_ticker",
+            "required": true,
+            "type": "string",
+            "x-example": "KXELONMARS-99"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.eventResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi event detail",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/event/{event_ticker}/history": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns candlesticks for the markets in a Kalshi event, grouped by market, for `event_ticker`. `start_ts` defaults to 7 days ago, `end_ts` to now, `period_interval` to 1440 minutes, and `series_ticker` to the ticker prefix before the last dash. Each candle has price, yes bid and ask, volume and open interest. Ranges are capped at 366 days.",
+        "operationId": "kalshi-event-history",
+        "parameters": [
+          {
+            "description": "Kalshi event ticker",
+            "in": "path",
+            "name": "event_ticker",
+            "required": true,
+            "type": "string",
+            "x-example": "KXELONMARS-99"
+          },
+          {
+            "description": "Kalshi series ticker. Defaults to the event ticker prefix before the last dash.",
+            "in": "query",
+            "name": "series_ticker",
+            "type": "string"
+          },
+          {
+            "description": "Unix start timestamp in seconds. Defaults to 7 days ago.",
+            "in": "query",
+            "name": "start_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Unix end timestamp in seconds. Defaults to now.",
+            "in": "query",
+            "name": "end_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Candlestick interval in minutes. Default: 1440.",
+            "in": "query",
+            "name": "period_interval",
+            "type": "integer"
+          },
+          {
+            "description": "Include the latest candle before start_ts when supported upstream.",
+            "in": "query",
+            "name": "include_latest_before_start",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.eventHistoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi event history",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/event/{event_ticker}/metadata": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the media and market metadata for one Kalshi event by `event_ticker`. The response has the event image and featured image, a color code and image for each market, settlement sources with name and URL, and competition context when it applies. An unknown ticker returns a not-found error.",
+        "operationId": "kalshi-event-metadata",
+        "parameters": [
+          {
+            "description": "Kalshi event ticker",
+            "in": "path",
+            "name": "event_ticker",
+            "required": true,
+            "type": "string",
+            "x-example": "KXELONMARS-99"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.eventMetadataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi event metadata",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists Kalshi events, up to `limit` rows (default 25, max 200), continued with `cursor`. Filter by `series_ticker`, `category`, `status` (`open`, `closed` or `settled`), `min_close_ts` and `min_updated_ts`. `with_nested_markets` adds each event's markets. Each event has its ticker, title, category and strike period. A `cursor` is returned when more rows exist.",
+        "operationId": "kalshi-events",
+        "parameters": [
+          {
+            "description": "Rows to return, default 25, max 200",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor from a previous Kalshi response",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "description": "Kalshi series ticker filter",
+            "in": "query",
+            "name": "series_ticker",
+            "type": "string"
+          },
+          {
+            "description": "Kalshi category filter",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Event status filter",
+            "enum": [
+              "open",
+              "closed",
+              "settled"
+            ],
+            "in": "query",
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "description": "Include nested market rows when supported upstream",
+            "in": "query",
+            "name": "with_nested_markets",
+            "type": "boolean"
+          },
+          {
+            "description": "Include event milestones when supported upstream",
+            "in": "query",
+            "name": "with_milestones",
+            "type": "boolean"
+          },
+          {
+            "description": "Minimum event close Unix timestamp in seconds",
+            "in": "query",
+            "name": "min_close_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Minimum event update Unix timestamp in seconds",
+            "in": "query",
+            "name": "min_updated_ts",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.eventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi events",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/events/multivariate": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists Kalshi multivariate events, which the regular events list leaves out, up to `limit` rows (default 25, max 200), continued with `cursor`. Each event has its ticker, series ticker, title, subtitle, category and markets. A `cursor` is returned when more rows exist.",
+        "operationId": "kalshi-multivariate-events",
+        "parameters": [
+          {
+            "description": "Rows to return, default 25, max 200",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor from a previous Kalshi response",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.multivariateEventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi multivariate events",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/exchange/schedule": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Kalshi exchange schedule, with no inputs. `standard_hours` are date-bounded blocks listing `open_time` and `close_time` for each weekday, and `maintenance_windows` list start time, end time and reason. The maintenance list can be empty. Informational only.",
+        "operationId": "kalshi-exchange-schedule",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.exchangeScheduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi exchange schedule",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/exchange/status": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the current Kalshi exchange status, with no inputs: `exchange_active` says whether the exchange is up, and `trading_active` says whether trading is open at the time of the request. Informational only, not real-time trading data.",
+        "operationId": "kalshi-exchange-status",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.exchangeStatusResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi exchange status",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/historical/cutoff": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the three cutoff timestamps Kalshi uses to split live from historical data: `market_settled_at`, `orders_updated_at` and `trades_created_at`. Use them to decide when settled market data should be read from the historical endpoints. Takes no parameters.",
+        "operationId": "kalshi-historical-cutoff",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.historicalCutoffResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi historical data cutoff",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/historical/market/{ticker}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one settled Kalshi market from historical storage by `ticker`. The response has the title, subtitle, event ticker, status, result, open, close and expiration times, last and previous price, yes and no bid and ask, volume, open interest, liquidity and primary rules text. Invalid tickers are rejected.",
+        "operationId": "kalshi-historical-market",
+        "parameters": [
+          {
+            "description": "Kalshi historical market ticker",
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "type": "string",
+            "x-example": "KXMVECROSSCATEGORY-S2026144E784A147-ED367B84557"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.historicalMarketResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi historical market detail",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/historical/market/{ticker}/history": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns candlesticks for one settled Kalshi market by `ticker`. `start_ts` defaults to 7 days ago, `end_ts` to now and `period_interval` to 1440 minutes. Each candle has end time, price, yes bid and ask, volume and open interest. Ranges are capped at 366 days.",
+        "operationId": "kalshi-historical-market-history",
+        "parameters": [
+          {
+            "description": "Kalshi historical market ticker",
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "type": "string",
+            "x-example": "KXMVECROSSCATEGORY-S2026144E784A147-ED367B84557"
+          },
+          {
+            "description": "Unix start timestamp in seconds. Defaults to 7 days ago.",
+            "in": "query",
+            "name": "start_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Unix end timestamp in seconds. Defaults to now.",
+            "in": "query",
+            "name": "end_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Candlestick interval in minutes. Default: 1440.",
+            "in": "query",
+            "name": "period_interval",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.marketHistoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi historical market history",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/historical/markets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns settled Kalshi historical market rows. `tickers`, `event_ticker`, and `series_ticker` are mutually exclusive. The `mve_filter` enum accepts `exclude`.",
+        "operationId": "kalshi-historical-markets",
+        "parameters": [
+          {
+            "description": "Rows to return, default 25, max 1000",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor from a previous Kalshi response",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated Kalshi market tickers. Mutually exclusive with event_ticker and series_ticker.",
+            "in": "query",
+            "name": "tickers",
+            "type": "string"
+          },
+          {
+            "description": "Kalshi event ticker filter. Mutually exclusive with tickers and series_ticker.",
+            "in": "query",
+            "name": "event_ticker",
+            "type": "string"
+          },
+          {
+            "description": "Kalshi series ticker filter. Mutually exclusive with tickers and event_ticker.",
+            "in": "query",
+            "name": "series_ticker",
+            "type": "string"
+          },
+          {
+            "description": "Multivariate event filter",
+            "enum": [
+              "exclude"
+            ],
+            "in": "query",
+            "name": "mve_filter",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.historicalMarketsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi historical markets",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/historical/trades": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists older Kalshi trades that have moved into historical storage, up to `limit` rows (default 25, max 200), continued with `cursor`. Filter by market `ticker` and by created time with `min_ts` and `max_ts` (Unix seconds). Each trade has its id, count, yes and no price, taker side and created time.",
+        "operationId": "kalshi-historical-trades",
+        "parameters": [
+          {
+            "description": "Rows to return, default 25, max 200",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor from a previous Kalshi response",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "description": "Kalshi market ticker filter",
+            "in": "query",
+            "name": "ticker",
+            "type": "string"
+          },
+          {
+            "description": "Minimum created Unix timestamp in seconds",
+            "in": "query",
+            "name": "min_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum created Unix timestamp in seconds",
+            "in": "query",
+            "name": "max_ts",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.historicalTradesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi historical trades",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/market/{ticker}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Kalshi market by `ticker` (such as `KXELONMARS-99`). The response has the title, subtitle, event ticker, status, result, open, close and expiration times, last and previous price, yes and no bid and ask, volume, 24-hour volume, open interest, liquidity and rules text. An unknown ticker returns a not-found error.",
+        "operationId": "kalshi-market",
+        "parameters": [
+          {
+            "description": "Kalshi market ticker",
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "type": "string",
+            "x-example": "KXELONMARS-99"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.marketResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi market detail",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/market/{ticker}/history": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns candlesticks for one Kalshi market by `ticker`. `series_ticker` defaults to the ticker prefix before the last dash, `start_ts` to 7 days ago, `end_ts` to now and `period_interval` to 1440 minutes. `include_latest_before_start` adds the last candle before the start. Ranges are capped at 366 days.",
+        "operationId": "kalshi-market-history",
+        "parameters": [
+          {
+            "description": "Kalshi market ticker",
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "type": "string",
+            "x-example": "KXELONMARS-99"
+          },
+          {
+            "description": "Kalshi series ticker. Defaults to the market ticker prefix before the last dash.",
+            "in": "query",
+            "name": "series_ticker",
+            "type": "string"
+          },
+          {
+            "description": "Unix start timestamp in seconds. Defaults to 7 days ago.",
+            "in": "query",
+            "name": "start_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Unix end timestamp in seconds. Defaults to now.",
+            "in": "query",
+            "name": "end_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Candlestick interval in minutes. Default: 1440.",
+            "in": "query",
+            "name": "period_interval",
+            "type": "integer"
+          },
+          {
+            "description": "Include the latest candle before start_ts when supported upstream.",
+            "in": "query",
+            "name": "include_latest_before_start",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.marketHistoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi market history",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/market/{ticker}/orderbook": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the order book for one Kalshi market by `ticker`: bid levels for the `yes` side and the `no` side, each with `price` and `size`. Kalshi publishes bids only, so ask levels are not listed. The response also carries a `raw_unit_hint` for the price unit.",
+        "operationId": "kalshi-market-orderbook",
+        "parameters": [
+          {
+            "description": "Kalshi market ticker",
+            "in": "path",
+            "name": "ticker",
+            "required": true,
+            "type": "string",
+            "x-example": "KXELONMARS-99"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.orderBookResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi market orderbook",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/markets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists Kalshi markets, up to `limit` rows (default 25, max 200), continued with `cursor`. Filter by `event_ticker`, `series_ticker`, `ticker`, or `status` (`unopened`, `open`, `closed` or `settled`). Each market has its title, status, prices, bid and ask, volume, open interest and rules text. A returned status can read `active` even though the filter does not accept it.",
+        "operationId": "kalshi-markets",
+        "parameters": [
+          {
+            "description": "Rows to return, default 25, max 200",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor from a previous Kalshi response",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "description": "Kalshi event ticker filter",
+            "in": "query",
+            "name": "event_ticker",
+            "type": "string"
+          },
+          {
+            "description": "Kalshi series ticker filter",
+            "in": "query",
+            "name": "series_ticker",
+            "type": "string"
+          },
+          {
+            "description": "Market status filter",
+            "enum": [
+              "unopened",
+              "open",
+              "closed",
+              "settled"
+            ],
+            "in": "query",
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "description": "Kalshi market ticker filter",
+            "in": "query",
+            "name": "ticker",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.marketsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi markets",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/markets/history": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns candlesticks for up to 25 Kalshi markets in one call. `market_tickers` is required, as a comma-separated list or repeated values. `start_ts` defaults to 7 days ago, `end_ts` to now and `period_interval` to 1440 minutes. Results are grouped by market. Ranges are capped at 366 days.",
+        "operationId": "kalshi-markets-history",
+        "parameters": [
+          {
+            "description": "Comma-separated Kalshi market tickers. Repeated query values are also accepted.",
+            "in": "query",
+            "name": "market_tickers",
+            "required": true,
+            "type": "string",
+            "x-example": "KXELONMARS-99,KXNEWPOPE-70"
+          },
+          {
+            "description": "Unix start timestamp in seconds. Defaults to 7 days ago.",
+            "in": "query",
+            "name": "start_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Unix end timestamp in seconds. Defaults to now.",
+            "in": "query",
+            "name": "end_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Candlestick interval in minutes. Default: 1440.",
+            "in": "query",
+            "name": "period_interval",
+            "type": "integer"
+          },
+          {
+            "description": "Include the latest candle before start_ts when supported upstream.",
+            "in": "query",
+            "name": "include_latest_before_start",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.batchMarketHistoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi batch market history",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/markets/orderbooks": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns order books for up to 25 Kalshi markets in one call. `tickers` is required, as a comma-separated list or repeated values. Each book has the `yes` and `no` bid levels with `price` and `size`; ask levels are not listed. Books come back in the order requested.",
+        "operationId": "kalshi-markets-orderbooks",
+        "parameters": [
+          {
+            "description": "Comma-separated Kalshi market tickers. Repeated query values are also accepted.",
+            "in": "query",
+            "name": "tickers",
+            "required": true,
+            "type": "string",
+            "x-example": "KXELONMARS-99,KXNEWPOPE-70"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.batchOrderBookResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi batch market orderbooks",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/series": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists Kalshi series, up to `limit` rows (default 25, max 200). Each series has its ticker, title, category, frequency, fee type and multiplier, settlement sources, and contract and contract-terms URLs. The catalogue comes back in one page, so `cursor` has no effect on this endpoint.",
+        "operationId": "kalshi-series",
+        "parameters": [
+          {
+            "description": "Rows to return, default 25, max 200",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor from a previous Kalshi response",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.seriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi series",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/series/{series_ticker}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Kalshi series by `series_ticker` (such as `KXELONMARS`). The response has the title, category, frequency, fee type and multiplier, settlement sources with name and URL, contract and contract-terms URLs, and last update time. An unknown ticker returns a not-found error.",
+        "operationId": "kalshi-series-detail",
+        "parameters": [
+          {
+            "description": "Kalshi series ticker",
+            "in": "path",
+            "name": "series_ticker",
+            "required": true,
+            "type": "string",
+            "x-example": "KXELONMARS"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.seriesDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi series detail",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    },
+    "/kalshi/trades": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists recent Kalshi trades, up to `limit` rows (default 25, max 200), continued with `cursor`. Filter by market `ticker` and by created time with `min_ts` and `max_ts` (Unix seconds, at most 366 days apart). Each trade has its id, count, yes and no price, taker side and created time.",
+        "operationId": "kalshi-trades",
+        "parameters": [
+          {
+            "description": "Rows to return, default 25, max 200",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Pagination cursor from a previous Kalshi response",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "description": "Kalshi market ticker filter",
+            "in": "query",
+            "name": "ticker",
+            "type": "string"
+          },
+          {
+            "description": "Minimum created Unix timestamp in seconds",
+            "in": "query",
+            "name": "min_ts",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum created Unix timestamp in seconds",
+            "in": "query",
+            "name": "max_ts",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/kalshi.tradesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Kalshi trades",
+        "tags": [
+          "kalshi"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "kalshi"
+    }
+  ]
+}
